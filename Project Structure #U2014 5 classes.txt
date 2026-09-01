@@ -1,0 +1,31 @@
+Project Structure — 5 classes:
+
+Identifiable (abstract)
+    ├── Book
+    ├── Student
+    └── IssueRecord
+
+Library       ← manages all three
+Main          ← entry point + menu
+
+
+
+Flow for a typical action (e.g. issuing a book):
+
+User picks option 9
+  → Main calls library.issueBook()
+    → Library reads Book ID + Student ID from console
+    → Searches its ArrayList for both
+    → Checks availability & no duplicate issue
+    → Creates a new IssueRecord
+    → Decrements book's availableQuantity
+    → Calls saveData() → writes all records to .txt files
+
+
+Flow on startup:
+
+Main creates Library
+  → Library constructor calls loadData()
+    → Reads books.txt, students.txt, issues.txt
+    → Populates the three ArrayLists
+

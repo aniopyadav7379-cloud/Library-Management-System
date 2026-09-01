@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">📚</span>
+    <span class="brand-name">Library Management System</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="books">Books</button>
+    <button class="tab-btn" data-tab="students">Students</button>
+    <button class="tab-btn" data-tab="issues">Issue / Return</button>
+  </nav>
+</header>
+
+<main>
+  <div id="toast" class="toast"></div>
+
+  <!-- BOOKS -->
+  <section id="books" class="tab-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Add Book</h2>
+        <form id="addBookForm">
+          <label>Title <input type="text" name="title" required></label>
+          <label>Author <input type="text" name="author"></label>
+          <label>Genre <input type="text" name="genre"></label>
+          <label>Quantity <input type="number" name="quantity" min="1" value="1" required></label>
+          <button type="submit" class="btn primary">Add Book</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Search Books</h2>
+        <form id="searchBookForm" class="inline-form">
+          <select name="type">
+            <option value="title">By Title</option>
+            <option value="id">By ID</option>
+          </select>
+          <input type="text" name="q" placeholder="Search query">
+          <button type="submit" class="btn">Search</button>
+          <button type="button" id="clearBookSearch" class="btn ghost">Clear</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>All Books</h2>
+      <div class="table-wrap">
+        <table id="booksTable">
+          <thead>
+            <tr><th>ID</th><th>Title</th><th>Author</th><th>Genre</th><th>Total</th><th>Available</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENTS -->
+  <section id="students" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Register Student</h2>
+        <form id="addStudentForm">
+          <label>Name <input type="text" name="name" required></label>
+          <label>Contact <input type="text" name="contact"></label>
+          <button type="submit" class="btn primary">Register</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Search Students</h2>
+        <form id="searchStudentForm" class="inline-form">
+          <select name="type">
+            <option value="name">By Name</option>
+            <option value="id">By ID</option>
+          </select>
+          <input type="text" name="q" placeholder="Search query">
+          <button type="submit" class="btn">Search</button>
+          <button type="button" id="clearStudentSearch" class="btn ghost">Clear</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>All Students</h2>
+      <div class="table-wrap">
+        <table id="studentsTable">
+          <thead><tr><th>ID</th><th>Name</th><th>Contact</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISSUES -->
+  <section id="issues" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Issue Book</h2>
+        <form id="issueForm">
+          <label>Book ID <input type="text" name="bookId" placeholder="e.g. B1" required></label>
+          <label>Student ID <input type="text" name="studentId" placeholder="e.g. S1" required></label>
+          <button type="submit" class="btn primary">Issue Book</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Return Book</h2>
+        <form id="returnForm">
+          <label>Issue Record ID <input type="text" name="issueId" placeholder="e.g. I1" required></label>
+          <button type="submit" class="btn primary">Return Book</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2>Issue Records</h2>
+        <label class="checkbox-label"><input type="checkbox" id="activeOnly"> Active only</label>
+      </div>
+      <div class="table-wrap">
+        <table id="issuesTable">
+          <thead>
+            <tr><th>Issue ID</th><th>Book</th><th>Student</th><th>Issue Date</th><th>Return Date</th><th>Status</th><th>Days</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
